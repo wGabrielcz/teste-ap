@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cofre-acolhedor-v2';
+const CACHE_NAME = 'cofre-acolhedor-v3';
 const urlsToCache = [
   '/',
   '/index.html',
@@ -13,7 +13,6 @@ self.addEventListener('install', (event) => {
     caches.open(CACHE_NAME)
       .then((cache) => {
         // Use addAll for local files, but handle external requests gracefully
-        // because addAll fails if any single request fails (like CORS issues on some CDNs)
         return Promise.all(
           urlsToCache.map(url => {
             return fetch(url).then(response => {
@@ -23,7 +22,6 @@ self.addEventListener('install', (event) => {
               return cache.put(url, response);
             }).catch(err => {
               console.warn('Failed to cache ' + url, err);
-              // Continue even if one fails
             });
           })
         );
@@ -44,7 +42,6 @@ self.addEventListener('fetch', (event) => {
           return response;
         }
 
-        // Clone the request because it's a one-time use stream
         const fetchRequest = event.request.clone();
 
         return fetch(fetchRequest).then(
@@ -54,12 +51,11 @@ self.addEventListener('fetch', (event) => {
               return response;
             }
 
-            // Clone the response because it's a one-time use stream
             const responseToCache = response.clone();
 
             caches.open(CACHE_NAME)
               .then((cache) => {
-                // Don't cache API calls (Gemini, etc)
+                // Don't cache API calls
                 if (!event.request.url.includes('googleapis.com/v1')) {
                    cache.put(event.request, responseToCache);
                 }

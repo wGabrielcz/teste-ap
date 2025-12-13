@@ -2,8 +2,16 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#6366f1" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <title>Cofre Acolhedor</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="https://placehold.co/192x192/6366f1/ffffff?text=Cofre" />
+
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -29,6 +37,7 @@
       body {
         font-family: 'Nunito', sans-serif;
         background-color: #fdfbf7;
+        overscroll-behavior-y: none; /* Previne efeito elástico indesejado no mobile */
       }
       /* Custom scrollbar for better aesthetics */
       ::-webkit-scrollbar {
